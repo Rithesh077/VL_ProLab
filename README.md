@@ -6,17 +6,26 @@
 [![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql)](https://www.mysql.com/)
 [![Railway](https://img.shields.io/badge/Deployed_on-Railway-0B0D0E?style=for-the-badge&logo=railway)](https://railway.app/)
 
-**Live URL:** [https://vl-pro.cucs.in]
+**Live URL:** [https://vl-pro.christuniversity.in](https://vl-pro.christuniversity.in)
 
-VL ProLab is an internal workflow automation portal developed for a university's online education division. It acts as the central system bridging academic staff (professors) and media production teams (video editors), streamlining the lifecycle of video lecture production from initial scripting to final publication.
+VL ProLab is an internal workflow automation portal developed for Christ University's online education division. It acts as the central system bridging academic staff (professors and teaching assistants) and media production teams (video editors), streamlining the lifecycle of video lecture production from initial planning and scripting to final publication.
 
 ---
 
 ## Scale & Impact
 
-*   **Users:** Supported 95+ professors, 20+ video editors, and administrative staff.
-*   **Scope:** Managed content across 9 university degree programs (including M.Sc. AI, M.Sc. Data Science, and MCA).
-*   **Throughput:** Orchestrated the production lifecycle of 1,730+ video lecture topics, successfully transitioning 1,220+ topics to active publication over a 2-month development cycle.
+*   **Users:** **160** active users — supporting **138** teachers (professors), **21** video editors, as well as teaching assistants and administrative staff.
+*   **Scope:** Organized across **4** academic schools/departments (*School of Commerce, Finance and Accountancy*, *School of Management*, *School of Science*, and *School of Social Sciences*) and **9** degree programs (`BCOM`, `BBA`, `MCOM`, `BCA`, `MCA`, `M.Sc. AI`, `M.Sc. Data Science`, `MA Economics`, and `MA English`).
+*   **Throughput:** Orchestrated the production lifecycle of **3,961** video lecture topics, successfully transitioning **3,073** topics to published status across continuous production cycles (with **39** pending review).
+
+---
+
+## Key Platform Capabilities
+
+*   **Institutional Hierarchy Management:** Full CRUD management across **Schools / Departments → Academic Programs → Courses → Units & Topics**, with cascading School and Programme filters and per-course Unit/Topic breakdowns.
+*   **User & Course Assignment:** Searchable and filterable user directory supporting role-based access (`teacher`, `editor`, `teaching assistant`) and streamlined course-to-faculty assignment.
+*   **10-Stage Production Lifecycle:** End-to-end topic tracking across `Planned`, `Draft`, `Scripted`, `Editing`, `Post Editing`, `Review`, `Under Review`, `Approved`, `Published`, and `Live`.
+*   **Platform Analytics & Efficiency Matrix:** Program-filterable executive metrics featuring **Creation vs. Publishing** volume trends, **Content Status Overview**, a **Course Efficiency Matrix** (mapping course volume against pending reviews), and a **Program Distribution Overview**.
 
 ---
 
@@ -25,11 +34,11 @@ VL ProLab is an internal workflow automation portal developed for a university's
 As an Internal Tools Development Intern on a 3-person team, my focus was on implementing core business features, managing asset compilation, and establishing development operations.
 
 ### 1. System Architecture & Portal Development
-*   **Core Implementation:** Developed the Next.js and MySQL workflow automation portal to orchestrate 1,730+ content entities across 9 degree programs.
+*   **Core Implementation:** Developed the Next.js and MySQL workflow automation portal that scaled to orchestrate **3,960+** content entities across **9** degree programs and **4** academic schools.
 *   **File Ingestion:** Implemented the backend endpoints and frontend interfaces to handle the ingestion of lecture slide decks and reference materials from academic staff, integrating with the provided database schema.
 
 ### 2. Asset Compilation & Packaging
-*   **Backend Packaging Utility:** Implemented backend packaging modules using `adm-zip` to compile multiple teacher reference documents in-memory into consolidated ZIP archives. 
+*   **Backend Packaging Utility:** Implemented backend packaging modules using `adm-zip` to compile multiple teacher reference documents in-memory into consolidated ZIP archives.
 *   **Workflow Optimization:** This feature eliminated the need for video editors to download fragmented files individually, streamlining their asset retrieval process.
 
 ### 3. Development Operations & Documentation
@@ -40,14 +49,24 @@ As an Internal Tools Development Intern on a 3-person team, my focus was on impl
 
 ## System Previews
 
-### Admin Dashboard & Operational Scale
-<img width="1870" height="607" alt="image" src="https://github.com/user-attachments/assets/e13dd7f4-2bcc-4179-8296-e58313f1f420" />
+### Admin Dashboard & User Management
+![Admin Dashboard and Users List](assets/admin-dashboard.png)
 
-### Platform Metrics & Workflow Distribution
-<img width="1870" height="972" alt="image" src="https://github.com/user-attachments/assets/1fcca660-a483-4628-8849-4697b87c916a" />
+### Platform Metrics & Content Status Overview
+![Platform Metrics](assets/platform-metrics.jpg)
 
-### Course Efficiency Matrix
-<img width="1870" height="471" alt="image" src="https://github.com/user-attachments/assets/b7bfb411-3851-4a76-b7a7-b5ea4099b887" />
+### Course Efficiency Matrix & Program Distribution
+![Course Efficiency Matrix and Distribution Overview](assets/course-efficiency-distribution.png)
+
+### Schools / Departments
+![Schools and Departments](assets/schools-departments.png)
+
+### Academic Programs
+![Academic Programs](assets/academic-programs.png)
+
+### All Courses (Filtered by School & Programme)
+![All Courses Filtered by School](assets/courses-by-school.png)
+![All Courses Filtered by Programme](assets/courses-by-programme.png)
 
 ---
 
