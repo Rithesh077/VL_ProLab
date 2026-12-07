@@ -1,8 +1,8 @@
 # VL ProLab: Video Lecture Production Workflow Portal
 
-[![Next.js](https://img.shields.io/badge/Next.js-14+-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-18-blue?style=for-the-badge&logo=react)](https://react.dev/)
-[![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?style=for-the-badge&logo=prisma)](https://www.prisma.io/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react)](https://react.dev/)
+[![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?style=for-the-badge&logo=prisma)](https://www.prisma.io/)
 [![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql)](https://www.mysql.com/)
 [![Railway](https://img.shields.io/badge/Deployed_on-Railway-0B0D0E?style=for-the-badge&logo=railway)](https://railway.app/)
 
@@ -72,8 +72,8 @@ As an Internal Tools Development Intern on a 3-person team, my focus was on impl
 
 ## Technical Architecture
 
-*   **Frontend:** React 18, Next.js 14+ (App Router), Material UI (MUI), Tailwind CSS
+*   **Frontend:** React 19, Next.js 16 (App Router), Material UI 7, Tailwind CSS 4, Framer Motion, Recharts
 *   **Backend:** Node.js, Next.js API Routes (Serverless/Edge capabilities)
-*   **Database & ORM:** MySQL, Prisma ORM
+*   **Database & ORM:** MySQL, Prisma 6
 *   **Infrastructure:** Railway (Persistent Volume Mounts, Custom Subdomains)
-*   **Key Libraries:** `bcryptjs` (auth), `adm-zip` (packaging), Node `stream/promises` (I/O)
+*   **Key Libraries:** `bcryptjs` (auth), `adm-zip` (packaging), `react-dropzone` and `formidable` (uploads), Node `stream/promises` (I/O)
