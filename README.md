@@ -8,42 +8,58 @@
 
 **Live URL:** [https://vl-pro.christuniversity.in](https://vl-pro.christuniversity.in)
 
-VL ProLab is an internal workflow automation portal developed for Christ University's online education division. It acts as the central system bridging academic staff (professors and teaching assistants) and media production teams (video editors), streamlining the lifecycle of video lecture production from initial planning and scripting to final publication.
+VL ProLab is an internal portal for Christ University's online education division. Academic staff (teachers and teaching assistants) and the video production team (editors) use it to move each video lecture topic from planning, through script and material submission, editing and review, to publication.
 
 ---
 
 ## Scale & Impact
 
-*   **Users:** **160** active users — supporting **138** teachers (professors), **21** video editors, as well as teaching assistants and administrative staff.
-*   **Scope:** Organized across **4** academic schools/departments (*School of Commerce, Finance and Accountancy*, *School of Management*, *School of Science*, and *School of Social Sciences*) and **9** degree programs (`BCOM`, `BBA`, `MCOM`, `BCA`, `MCA`, `M.Sc. AI`, `M.Sc. Data Science`, `MA Economics`, and `MA English`).
-*   **Throughput:** Orchestrated the production lifecycle of **3,961** video lecture topics, successfully transitioning **3,073** topics to published status across continuous production cycles (with **39** pending review).
+*Figures are from the live admin dashboard (see screenshots below).*
+
+*   **Users:** **160** users, including **138** teachers and **21** video editors, plus teaching assistants and admins.
+*   **Scope:** **4** schools / departments (*School of Commerce, Finance and Accountancy*, *School of Management*, *School of Science*, *School of Social Sciences*) and **9** programs (`BCOM`, `BBA`, `MCOM`, `BCA`, `MCA`, `MAI`, `MDS`, `MAECO`, `MAENG`).
+*   **Throughput:** **3,961** lecture topics tracked, **3,073** published, **39** pending review.
 
 ---
 
 ## Key Platform Capabilities
 
-*   **Institutional Hierarchy Management:** Full CRUD management across **Schools / Departments → Academic Programs → Courses → Units & Topics**, with cascading School and Programme filters and per-course Unit/Topic breakdowns.
-*   **User & Course Assignment:** Searchable and filterable user directory supporting role-based access (`teacher`, `editor`, `teaching assistant`) and streamlined course-to-faculty assignment.
-*   **10-Stage Production Lifecycle:** End-to-end topic tracking across `Planned`, `Draft`, `Scripted`, `Editing`, `Post Editing`, `Review`, `Under Review`, `Approved`, `Published`, and `Live`.
-*   **Platform Analytics & Efficiency Matrix:** Program-filterable executive metrics featuring **Creation vs. Publishing** volume trends, **Content Status Overview**, a **Course Efficiency Matrix** (mapping course volume against pending reviews), and a **Program Distribution Overview**.
+*   **Institutional Hierarchy:** Schools → Programs → Courses → Units → Topics, with create, edit and delete at each level, cascading School / Programme filters, and a per-course breakdown of units and topics.
+*   **Role-Based Access:** Five roles (`Admin`, `Teacher`, `Teaching Assistant`, `Editor`, `Publisher`), each carrying permission flags (edit courses, manage system, upload, approve, publish). Admins manage a searchable user directory and assign courses to staff.
+*   **Production Workflow:** Each topic moves through eight statuses: `Planned` → `Scripted` → `Editing` → `Post-Editing` → `Ready for Video Prep` → `Under Review` → `Approved` → `Published`.
+    *   A teacher's first material upload moves a topic from `Planned` to `Scripted`.
+    *   Approving the materials moves it to `Editing` for the assigned editor.
+    *   Editors submit the video link and move the topic forward.
+    *   Teacher feedback sends it back to `Post-Editing`, with review notes for the editor.
+    *   Uploads lock once a topic is past `Scripted`, so materials can't change under an editor.
+*   **Teacher Material Upload & Packaging:** Teachers submit a slide deck, a course document, and any number of reference files. The reference files are zipped on upload, so editors download each topic as three files with standard names (see [Asset Packaging](#2-multi-file-material-upload--packaging)).
+*   **Platform Metrics:** Filterable by program. Shows totals (topics, users, published, pending), a **Creation vs Publishing** timeline, a **Content Status Overview** (statuses grouped into Draft / Review / Live), a **Course Efficiency Matrix** (published count vs. review backlog per course), and a **Distribution Overview** (by program, or by course when a program is selected).
 
 ---
 
-## My Role & Core Contributions
+## My Role & Contributions
 
-As an Internal Tools Development Intern on a 3-person team, my focus was on implementing core business features, managing asset compilation, and establishing development operations.
+I was a development intern on a 3-person core team. My contributions:
 
-### 1. System Architecture & Portal Development
-*   **Core Implementation:** Developed the Next.js and MySQL workflow automation portal that scaled to orchestrate **3,960+** content entities across **9** degree programs and **4** academic schools.
-*   **File Ingestion:** Implemented the backend endpoints and frontend interfaces to handle the ingestion of lecture slide decks and reference materials from academic staff, integrating with the provided database schema.
+### 1. Foundation: Roles, Navigation & Data Model
+*   **Role-Based Workflows:** Built the first role-based flows for teachers and admins: the login route and page, admin pages for creating schools, programs and courses with their API routes, and the navigation APIs and pages for browsing Schools → Programs → Courses → Units.
+*   **Unit Creation:** Built the teacher-facing "create unit" feature (page and API route).
+*   **Database Schema:** Wrote the initial MySQL schema, the DDL change scripts, a schema reference document, and test data.
 
-### 2. Asset Compilation & Packaging
-*   **Backend Packaging Utility:** Implemented backend packaging modules using `adm-zip` to compile multiple teacher reference documents in-memory into consolidated ZIP archives.
-*   **Workflow Optimization:** This feature eliminated the need for video editors to download fragmented files individually, streamlining their asset retrieval process.
+### 2. Multi-File Material Upload & Packaging
+*   **Typed Upload Interface:** Built the teacher-side drag-and-drop upload (`react-dropzone`) with separate slots for each kind of material: a slide deck (`.ppt`/`.pptx`), a course document (`.pdf`/`.doc`/`.docx`), and any number of reference files of any type. All of them go to the backend in a single `FormData` request.
+*   **Upload-Time Packaging:** Connected the upload to the backend packaging step. When the files arrive, the reference files are bundled into one ZIP in memory with `adm-zip`. The ZIP is saved next to the slide deck and document in a per-topic folder on persistent storage.
+*   **Workflow Optimization:** Editors download each topic's materials as three files with standard names (e.g. `U01V03 - Topic - Teacher.zip`) instead of collecting many loose uploads one by one.
+*   **Download Naming Fixes:** Fixed and restored the file-naming logic for downloads (unit number, topic number, topic title, teacher name).
 
-### 3. Development Operations & Documentation
-*   **Git Collaboration:** Designed and enforced strict Git branching protocols (`main` for production, `dev` for staging, and `feature` branches) to coordinate the 3-person development cycle safely.
-*   **Technical Documentation:** Authored comprehensive system documentation, including API references and deployment guides, to ensure maintainability and a smooth operational handoff.
+### 3. UI & Usability
+*   **Toast Notifications:** Built a reusable toast component, used for feedback on teacher actions.
+*   **Admin & Editor Dashboards:** Added the admin dashboard's link to the metrics page, made card sizes consistent across the admin, teacher and editor dashboards, and showed the file name and course name on the editor dashboard.
+*   **Credits Page:** Built and refined the project credits page.
+
+### 4. Development Operations & Documentation
+*   **Branching Workflow:** Designed and documented the team's Git workflow: `main` for production, `dev` for staging, and short-lived `feature/*` / `fix/*` branches, with changes reaching `main` through pull requests.
+*   **Technical Documentation:** Wrote the project docs: API reference, deployment guide, feature overview, tech-stack and setup guide, and Git workflow guide.
 
 ---
 
@@ -73,7 +89,8 @@ As an Internal Tools Development Intern on a 3-person team, my focus was on impl
 ## Technical Architecture
 
 *   **Frontend:** React 19, Next.js 16 (App Router), Material UI 7, Tailwind CSS 4, Framer Motion, Recharts
-*   **Backend:** Node.js, Next.js API Routes (Serverless/Edge capabilities)
+*   **Backend:** Next.js Route Handlers (Node.js runtime)
 *   **Database & ORM:** MySQL, Prisma 6
-*   **Infrastructure:** Railway (Persistent Volume Mounts, Custom Subdomains)
-*   **Key Libraries:** `bcryptjs` (auth), `adm-zip` (packaging), `react-dropzone` and `formidable` (uploads), Node `stream/promises` (I/O)
+*   **Infrastructure:** Railway (standalone Next.js build, persistent volume for uploaded files, custom subdomain)
+*   **Key Libraries:** `bcryptjs` (password hashing), `adm-zip` (packaging), `react-dropzone` and Web `FormData` (uploads), Node `stream/promises` (streaming uploads to disk)
+
